@@ -1,9 +1,101 @@
 <!DOCTYPE html>
-<html>
-    <head>
-
-    </head>
-    <body>
-        <h1>Portfolio Guy Stals</h1>
-    </body>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio of Guy Stals, .NET developer.">
+    <title>Portfolio Guy Stals</title>
+    <style>
+        :root { --ink:#18222f; --muted:#627083; --accent:#2867a8; --accent-soft:#e7f0fa; --surface:rgba(255,255,255,.92); --shadow:0 20px 55px rgba(30,48,69,.10); }
+        * { box-sizing:border-box; }
+        html { scroll-behavior:smooth; }
+        body { margin:0; color:var(--ink); background:linear-gradient(135deg,#f8f6f1 0%,#f1f5f9 100%); font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; line-height:1.65; }
+        .page { width:min(1080px,calc(100% - 40px)); margin:0 auto; padding:46px 0 72px; }
+        .site-header { margin-bottom:30px; }
+        .eyebrow { margin:0 0 4px; color:var(--accent); font-size:.78rem; font-weight:800; letter-spacing:.18em; text-transform:uppercase; }
+        h1 { margin:0; font-size:clamp(2.5rem,7vw,4.2rem); line-height:1.05; letter-spacing:-.055em; text-align:center; }
+        .tagline { max-width:650px; margin:16px 0 0; color:var(--muted); font-size:1.08rem; }
+        .nav { display:flex; flex-wrap:wrap; gap:8px 26px; margin-top:30px; padding:0 0 18px; }
+        .nav a { color:var(--ink); font-size:.94rem; font-weight:650; text-decoration:none; transition:color .2s ease; }
+        .nav a:hover,.nav a:focus-visible { color:var(--accent); }
+        main { display:grid; gap:20px; }
+        .card { padding:clamp(24px,5vw,42px); border:1px solid rgba(255,255,255,.9); border-radius:22px; background:var(--surface); box-shadow:var(--shadow); }
+        .about-card { padding-top:clamp(30px,6vw,54px); }
+        .section-heading { display:flex; align-items:center; gap:20px; margin:0 0 22px; }
+        h2 { margin:0; font-size:clamp(1.7rem,4vw,2.45rem); line-height:1.15; letter-spacing:-.035em; }
+        .profile-photo { width:116px; height:116px; flex:0 0 116px; border:5px solid white; border-radius:50%; object-fit:cover; box-shadow:0 8px 20px rgba(24,61,104,.25); }
+        .about-card h2 { font-size:clamp(2rem,4vw,2.7rem); }
+        .role { margin:4px 0 8px; color:var(--muted); font-size:1.05rem; font-weight:600; }
+        .availability { display:inline-flex; align-items:center; gap:7px; padding:4px 11px; border-radius:999px; color:#187342; background:#e9f8ef; font-size:.8rem; font-weight:750; }
+        .availability::before { width:7px; height:7px; border-radius:50%; background:#26a85b; content:""; }
+        .about-intro { margin:30px 0 26px; color:var(--muted); font-size:1.05rem; }
+        .about-details { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); padding:20px 0 4px; border-top:1px solid #edf0f3; background:#fbfcfd; border-radius:14px; }
+        .about-detail { padding:0 22px; border-right:1px solid #e6ebf0; }
+        .about-detail:last-child { border-right:0; }
+        .about-detail strong { display:block; margin-bottom:3px; color:#7a8796; font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; }
+        .about-detail span { color:var(--ink); font-size:.92rem; font-weight:700; }
+        .section-grid { display:grid; grid-template-columns:1fr; gap:20px; }
+        .section-grid .card { min-height:170px; }
+        .section-grid h2 { font-size:1.35rem; }
+        .section-grid h3 { margin:28px 0 4px; font-size:1.05rem; }
+        .section-grid p { margin:0; color:var(--muted); }
+        .placeholder { display:inline-flex; margin-top:18px; padding:5px 11px; border-radius:999px; color:var(--accent); background:var(--accent-soft); font-size:.83rem; font-weight:700; }
+        footer { margin-top:30px; color:var(--muted); font-size:.9rem; text-align:center; }
+        @media (max-width:700px) { .page { width:min(100% - 28px,1080px); padding-top:30px; } .nav { gap:8px 16px; } .section-grid { grid-template-columns:1fr; } .section-heading { align-items:flex-start; } .profile-photo { width:88px; height:88px; flex-basis:88px; } .about-details { grid-template-columns:1fr 1fr; gap:18px 0; } .about-detail:nth-child(2) { border-right:0; } }
+        @media (max-width:430px) { .section-heading { display:block; } .profile-photo { margin-bottom:14px; } .about-details { grid-template-columns:1fr; } .about-detail { padding:0; border-right:0; } }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <header class="site-header">
+            <h1>Portfolio Guy Stals</h1>
+            <nav class="nav" aria-label="Main navigation">
+                <a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#testing">Testing</a><a href="#courses">Recent courses</a><a href="#contact">Contact</a>
+            </nav>
+        </header>
+        <main>
+            <section class="card about-card" id="about">
+                <div class="section-heading">
+                    <img class="profile-photo" src="images/guy-photo.jpg" alt="Guy Stals">
+                    <div>
+                        <h2>Guy Stals</h2>
+                        <p class="role">.NET, WPF &amp; Blazor Developer | Senior Software Engineer</p>
+                        <span class="availability">Available now</span>
+                    </div>
+                </div>
+                <p class="about-intro">Senior .NET developer with 15 years of professional experience at PeopleWare specializing in C#, WPF business applications, database modernization, and SQL Server, now expanding into Blazor web development and AI-assisted workflows.</p>
+                <div class="about-details">
+                    <div class="about-detail"><strong>Availability</strong><span>Now</span></div>
+                    <div class="about-detail"><strong>Role preference</strong><span>Employee (FT/PT) &amp; Consultancy</span></div>
+                    <div class="about-detail"><strong>Core expertise</strong><span>C#, WPF, SQL Server</span></div>
+                    <div class="about-detail"><strong>Growing stack</strong><span>Blazor, Copilot, Codex, Google Stitch</span></div>
+                </div>
+            </section>
+            <div class="section-grid">
+                <section class="card" id="projects">
+                    <h2>Projects</h2>
+                    <span class="placeholder">Under construction.</span>
+                    <h3>Professional projects at Peopleware</h3>
+                    <p>Under construction.</p>
+                    <h3>Personal projects</h3>
+                    <p>Under construction.</p>
+                    <h3>Training and personal projects</h3>
+                    <p>Under construction.</p>
+                </section>
+                <section class="card" id="experience">
+                    <h2>Experience</h2>
+                    <span class="placeholder">Under construction.</span>
+                    <h3>Professional experience</h3>
+                    <p>Under construction.</p>
+                    <h3>Earlier experience</h3>
+                    <p>Under construction.</p>
+                </section>
+                <section class="card" id="testing"><h2>Testing</h2><span class="placeholder">Under construction.</span></section>
+                <section class="card" id="courses"><h2>Recent courses</h2><span class="placeholder">Under construction.</span></section>
+                <section class="card" id="contact"><h2>Contact</h2><span class="placeholder">Under construction.</span></section>
+            </div>
+        </main>
+        <footer>&copy; 2026 Guy Stals &middot; Portfolio</footer>
+    </div>
+</body>
 </html>
